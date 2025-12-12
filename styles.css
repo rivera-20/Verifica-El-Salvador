@@ -1,0 +1,336 @@
+/* ------------------------------------------------------------------- */
+/* Estilos Globales y Reset */
+/* ------------------------------------------------------------------- */
+:root {
+    --color-primary: #0056b3; /* Azul */
+    --color-secondary: #f4f4f4; /* Gris Claro */
+    --color-text: #333333; /* Gris Oscuro para texto */
+    --color-light: #ffffff; /* Blanco */
+    --color-accent: #007bff; /* Azul de acento/botones */
+    --font-family-sans: 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-sans);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-light);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* ------------------------------------------------------------------- */
+/* Header y Navegación */
+/* ------------------------------------------------------------------- */
+header {
+    background: var(--color-primary);
+    color: var(--color-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+header h1 {
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: var(--color-light);
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: background-color 0.3s;
+    border-radius: 4px;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ------------------------------------------------------------------- */
+/* Botones */
+/* ------------------------------------------------------------------- */
+.btn {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-light);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #0069d9;
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------------------- */
+/* Secciones de Contenido */
+/* ------------------------------------------------------------------- */
+main {
+    padding: 40px 0;
+}
+
+section {
+    padding: 40px 0;
+}
+
+section:nth-child(even) {
+    background-color: var(--color-secondary);
+}
+
+h2 {
+    font-size: 2.2em;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ------------------------------------------------------------------- */
+/* Footer */
+/* ------------------------------------------------------------------- */
+footer {
+    background: var(--color-text);
+    color: var(--color-light);
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+footer a {
+    color: var(--color-light);
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------- */
+/* Estilos Específicos para el Contenido */
+/* ------------------------------------------------------------------- */
+
+/* Hero/Banner */
+#hero {
+    background: url('https://placehold.co/1200x400/0056b3/ffffff?text=Banner+Verifica+El+Salvador') no-repeat center center/cover;
+    color: var(--color-light);
+    text-align: center;
+    padding: 80px 20px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4); /* Overlay oscuro */
+    z-index: -1;
+}
+
+#hero h2 {
+    color: var(--color-light);
+    font-size: 3em;
+    margin-bottom: 10px;
+    font-weight: 900;
+}
+
+#hero p {
+    font-size: 1.2em;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+/* Secciones de texto e imagen (Sobre.html) */
+.content-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+}
+
+.content-section .text-block,
+.content-section .image-block {
+    flex: 1;
+    min-width: 300px;
+}
+
+.content-section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Tarjetas de Acciones (acciones.html) */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card {
+    background: var(--color-light);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s;
+    border-top: 5px solid var(--color-primary);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card .icon {
+    font-size: 3em;
+    color: var(--color-accent);
+    margin-bottom: 15px;
+}
+
+/* Formulario de Contacto (contacto.html) */
+.contact-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.contact-form, .contact-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-form h3 {
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: var(--font-family-sans);
+    resize: vertical;
+}
+
+.social-links-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.social-links-list li {
+    margin-bottom: 10px;
+}
+
+.social-links-list a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.social-links-list a:hover {
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------- */
+/* Responsive Design */
+/* ------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h1 {
+        margin-bottom: 15px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    nav ul li {
+        margin: 5px 0;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 8px 0;
+        text-align: center;
+    }
+
+    #hero {
+        padding: 60px 20px;
+        min-height: 300px;
+    }
+
+    #hero h2 {
+        font-size: 2em;
+    }
+
+    .content-section {
+        flex-direction: column;
+    }
+
+    .content-section .image-block {
+        order: -1; /* Mueve la imagen arriba en móviles */
+    }
+
+    .contact-grid {
+        flex-direction: column;
+    }
+
+    .contact-form {
+        order: -1; /* Mueve el formulario arriba en móviles */
+    }
+}
